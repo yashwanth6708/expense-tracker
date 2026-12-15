@@ -1,45 +1,53 @@
-# Expense Tracker
+# 💰 Expense Tracker
 
-A web-based Expense Tracker application built using Python, FastAPI, PostgreSQL, HTML, CSS, and JavaScript.
+A full-stack web application built to manage personal income and expenses. Users can securely register, log in, track transactions, and monitor their financial activity through an interactive dashboard.
 
-This application helps users manage their income and expenses, track transaction history, and monitor their financial balance.
-
-## Features
+## 🚀 Features
 
 - User registration and login
 - JWT-based authentication
-- Secure password hashing
+- Secure password hashing using Argon2
 - Add income and expense transactions
 - View transaction history
-- Update and delete transactions
-- View income, expense, and balance summaries
+- Edit and delete transactions
+- Categorize transactions
+- Dashboard with income, expenses, and balance summaries
 - Multi-user data isolation
-- Protected API endpoints
+- RESTful API built with FastAPI
+- Automated testing using Pytest
 
-## Technologies Used
+## 🛠️ Technologies Used
 
-### Backend
-- Python
-- FastAPI
-- SQLAlchemy
-- PostgreSQL
-- JWT Authentication
-- Argon2 Password Hashing
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| FastAPI | REST API development |
+| PostgreSQL | Database |
+| SQLAlchemy | ORM |
+| HTML | Frontend structure |
+| CSS | Styling and responsive design |
+| JavaScript | Frontend functionality |
+| JWT | Authentication |
+| Argon2 | Password hashing |
+| Pytest | Automated testing |
+| Git & GitHub | Version control |
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
+## 📸 Application Screenshots
 
-### Testing
-- Pytest
-- FastAPI TestClient
-- SQLite for automated tests
+### Login Page
+![Login Page](screenshots/login.png)
 
-## Project Structure
+### Registration Page
+![Registration Page](screenshots/register.png)
+
+### Dashboard
+![Expense Tracker Dashboard](screenshots/dashboard.png)
+
+## 📂 Project Structure
 
 ```text
 expense-tracker/
+│
 ├── app/
 │   ├── models/
 │   ├── routers/
@@ -47,71 +55,90 @@ expense-tracker/
 │   ├── auth.py
 │   ├── database.py
 │   └── main.py
+│
 ├── frontend/
 │   ├── index.html
 │   ├── login.html
 │   ├── register.html
 │   ├── script.js
-│   └── style.css
+│   ├── login.js
+│   ├── register.js
+│   ├── style.css
+│   ├── login.css
+│   └── dashboard.css
+│
 ├── tests/
 │   ├── conftest.py
 │   ├── test_auth.py
 │   └── test_transactions.py
+│
+├── screenshots/
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Installation and Setup
+## ⚙️ Installation and Setup
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yashwanth6708/expense-tracker
+git clone https://github.com/yashwanth6708/expense-tracker.git
 cd expense-tracker
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create a virtual environment
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Set Up PostgreSQL Database
+### 4. Configure PostgreSQL
 
-Create a PostgreSQL database named:
+Create a PostgreSQL database:
 
-`expense_tracker_db`
+```sql
+CREATE DATABASE expense_tracker_db;
+```
 
-Make sure PostgreSQL is running before starting the application.
+### 5. Configure environment variables
 
-### 5. Configure Environment Variables
+Create a `.env` file in the project root using `.env.example` as a template.
 
-Create a `.env` file using `.env.example` as a reference.
+Configure:
 
-Add your own database credentials and generate a secure JWT secret key.
+```env
+DATABASE_URL=postgresql://username:password@localhost:5432/expense_tracker_db
+SECRET_KEY=your_secure_secret_key
+```
 
-Never upload your actual `.env` file to GitHub.
+Replace the example credentials with your local PostgreSQL credentials and generate a secure secret key.
 
-### 6. Run the Backend
+### 6. Start the backend
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Backend: `http://127.0.0.1:8000`
+Backend runs at:
 
-API Documentation: `http://127.0.0.1:8000/docs`
+`http://127.0.0.1:8000`
 
-### 7. Run the Frontend
+### 7. Access API documentation
+
+Open:
+
+`http://127.0.0.1:8000/docs`
+
+### 8. Start the frontend
 
 Open another terminal:
 
@@ -119,14 +146,50 @@ Open another terminal:
 python3 -m http.server 5500
 ```
 
-Registration Page: `http://127.0.0.1:5500/frontend/register.html`
+Open the application:
 
-### 8. Run Automated Tests
+`http://127.0.0.1:5500/frontend/login.html`
+
+## 🔗 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Authenticate user |
+| GET | `/transactions/` | Get transactions |
+| POST | `/transactions/` | Add a transaction |
+| GET | `/transactions/summary` | Get financial summary |
+| PUT | `/transactions/{transaction_id}` | Update a transaction |
+| DELETE | `/transactions/{transaction_id}` | Delete a transaction |
+
+Transaction endpoints require JWT authentication.
+
+## 🧪 Automated Testing
+
+Run the test suite:
 
 ```bash
 python -m pytest -v
 ```
 
-## Test Results
+The project test suite currently contains 17 passing tests covering authentication, transaction operations, authorization, and user data isolation.
 
-17 automated tests passed, covering authentication, transactions, authorization, and multi-user data isolation.
+## 🔐 Security
+
+- Passwords are hashed using Argon2.
+- JWT tokens protect authenticated endpoints.
+- User-specific transaction access is enforced.
+- Environment variables are used for sensitive configuration.
+- `.env` and virtual environment files are excluded from Git.
+
+## 👨‍💻 Developer
+
+**B Yashwanth Kumar**
+
+B.Tech – Computer Science and Data Science
+
+GitHub: [yashwanth6708](https://github.com/yashwanth6708)
+
+## 📌 Repository
+
+[Expense Tracker – GitHub](https://github.com/yashwanth6708/expense-tracker)
