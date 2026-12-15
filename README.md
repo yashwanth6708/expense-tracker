@@ -68,7 +68,7 @@ expense-tracker/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/yashwanth6708/expense-tracker
 cd expense-tracker
 ```
 
