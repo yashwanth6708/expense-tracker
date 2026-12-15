@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #080d1c;
+    --surface: #131b31;
+    --surface-light: #19243d;
+    --border: #293653;
+    --text: #ffffff;
+    --muted: #94a3bd;
+    --blue: #548cff;
+    --purple: #8956ff;
+    --green: #32d69a;
+    --red: #ff647c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Header */
+
+header {
+    padding: 25px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(19, 27, 49, 0.9);
+    border-bottom: 1px solid rgba(148, 163, 189, 0.12);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #377dff, #8c45ff);
+    border-radius: 14px;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.header-brand h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+}
+
+.header-brand h1 span {
+    color: #82a5ff;
+}
+
+.header-brand p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+#logout-btn {
+    padding: 11px 22px;
+    border: 1px solid rgba(255, 100, 124, 0.35);
+    border-radius: 10px;
+    background: rgba(255, 100, 124, 0.1);
+    color: #ff8294;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#logout-btn:hover {
+    background: rgba(255, 100, 124, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Main container */
+
+main {
+    width: 88%;
+    max-width: 1250px;
+    margin: 45px auto;
+}
+
+/* Dashboard heading */
+
+.dashboard-heading {
+    margin-bottom: 28px;
+}
+
+.dashboard-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.dashboard-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Summary cards */
+
+.summary,
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 27px;
+    background: var(--surface);
+    border: 1px solid rgba(148, 163, 189, 0.13);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(130, 165, 255, 0.4);
+}
+
+.card h3 {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    right: -35px;
+    top: -35px;
+    opacity: 0.12;
+    background: currentColor;
+}
+
+.income-card {
+    border-top: 3px solid var(--green);
+    color: var(--green);
+}
+
+.expense-card {
+    border-top: 3px solid var(--red);
+    color: var(--red);
+}
+
+.balance-card {
+    border-top: 3px solid var(--blue);
+    color: var(--blue);
+}
+
+/* Sections */
+
+.form-section,
+.history {
+    padding: 30px;
+    margin-bottom: 30px;
+    background: var(--surface);
+    border: 1px solid rgba(148, 163, 189, 0.13);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.form-section h2,
+.history h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+/* Forms */
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+input,
+select {
+    width: 100%;
+    height: 52px;
+    padding: 0 15px;
+    background: #0d1529;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #687795;
+}
+
+select {
+    color: #aab6cc;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(84, 140, 255, 0.12);
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+/* Buttons */
+
+button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #397dff, #7950ff);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(75, 103, 255, 0.25);
+}
+
+/* Edit section */
+
+#edit-section {
+    border: 1px solid rgba(84, 140, 255, 0.3);
+}
+
+#cancel-edit {
+    background: #35425e;
+}
+
+/* Transaction history */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 17px 15px;
+    border-bottom: 1px solid rgba(148, 163, 189, 0.12);
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: var(--surface-light);
+    color: #aab8d2;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+td {
+    color: #d5dced;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: rgba(84, 140, 255, 0.05);
+}
+
+/* Action buttons */
+
+td button {
+    padding: 8px 13px;
+    margin: 3px;
+    font-size: 12px;
+}
+
+td button:last-child {
+    background: rgba(255, 100, 124, 0.15);
+    color: #ff8294;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    main {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .dashboard,
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section,
+    .history {
+        padding: 22px 17px;
+    }
+
+    .header-brand h1 {
+        font-size: 19px;
+    }
+
+    #logout-btn {
+        padding: 10px 14px;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .header-brand p {
+        font-size: 10px;
+    }
+
+    #logout-btn {
+        font-size: 12px;
+    }
+}
